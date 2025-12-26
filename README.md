@@ -1,36 +1,190 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Task Manager – MERN Stack Application
+Overview
 
-## Getting Started
+The Task Manager Application is a full-stack web application built using the MERN stack (MongoDB, Express.js, React/Next.js, Node.js). It allows users to create, view, update, complete, and delete tasks efficiently with a clean and responsive user interface.
 
-First, run the development server:
+The project demonstrates RESTful API design, database integration using Mongoose, and frontend state management with React hooks.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+• Create new tasks with title, description, status, and due date
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+• View all tasks in a structured list
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+• Edit existing tasks
 
-## Learn More
+• Mark tasks as completed
 
-To learn more about Next.js, take a look at the following resources:
+• Delete tasks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+• RESTful API backend
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+• MongoDB database integration
 
-## Deploy on Vercel
+• Environment variable configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+• Scalable and modular code structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tech Stack
+
+Frontend
+
+• Next.js (React)
+
+• TypeScript
+
+• Tailwind CSS
+
+• Fetch API
+
+Backend
+
+• Node.js
+
+• Express.js
+
+• MongoDB
+
+• Mongoose
+
+• CORS
+
+• dotenv
+
+Project Structure
+task-manager/
+│
+├── backend/
+│   ├── Database/
+│   │   ├── connectDB.js
+│   │   └── taskSchema.js
+│   ├── server.js
+│   ├── .env
+│   └── package.json
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── package.json
+│   └── next.config.js
+│
+└── README.md
+
+Environment Variables
+
+•Create a .env file inside the backend folder:
+    PORT=5000
+    MONGO_URI=mongodb://127.0.0.1:27017/taskmanager
+
+• Make sure .env is added to .gitignore.
+
+Installation & Setup
+    1. Clone the Repository
+    git clone https://github.com/your-username/task-manager.git
+    cd task-manager
+
+    2. Backend Setup
+    cd backend
+    npm install
+
+
+Start the backend server:
+    npm start
+
+Server will run at:
+    http://localhost:5000
+
+3. Frontend Setup
+    cd frontend
+    npm install
+    npm run dev
+
+Frontend will run at:
+    http://localhost:3000
+
+API Endpoints
+    • Get all tasks
+        GET /tasks
+
+    • Create a task
+        POST /tasks
+
+    • Update a task by ID
+        PUT /tasks/:id
+
+    •Delete a task by ID
+        DELETE /tasks/:id
+
+Deployment Guide
+    Backend Deployment (Render / Railway)
+
+        • Push code to GitHub
+
+        • Create a new Web Service
+
+        • Set environment variables:
+
+    MONGO_URI
+
+    PORT
+
+    Set start command:
+
+    npm start
+
+
+    Deploy
+
+    Frontend Deployment (Vercel)
+
+        • Import the repository into Vercel
+
+        • Select the frontend folder
+
+        • Set environment variable:
+
+    NEXT_PUBLIC_API_URL=https://your-backend-url/tasks
+
+
+    Deploy
+
+    Git Ignore Configuration
+
+    Add the following to .gitignore:
+
+    node_modules/
+    .env
+    .next/
+    dist/
+    build/
+
+Common Issues & Fixes
+    • MongoDB URI Undefined
+
+    Ensure:
+
+    • .env file exists
+
+    • dotenv.config() is called before using process.env
+
+    • Correct variable name is used
+
+    • Edit Task Not Updating
+
+    • Ensure _id is a string (MongoDB ObjectId)
+
+    • Do not overwrite _id during updates
+
+    • Backend should return the updated document using { new: true }
+
+Future Enhancements
+
+    • Authentication & Authorization
+
+    • User-specific tasks
+
+    • Search & filter functionality
+
+    • Task priority levels
+
+    • Drag-and-drop task management
